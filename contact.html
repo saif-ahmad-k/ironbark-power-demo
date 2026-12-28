@@ -4,32 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact | Genrex Global Engineering</title>
+  <meta name="description" content="Request a quote from Genrex Global Engineering for power generation, solar, facilities, supply, engineering support, or equipment hire.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261228b">
-  <style>.brand-logo{height:50px!important;width:auto!important;max-width:min(280px,68vw)!important;object-fit:contain}@media (max-width:900px){.brand-logo{height:42px!important;max-width:min(230px,72vw)!important}}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261228c">
+  <style>.brand-logo{height:50px!important;width:auto!important;max-width:min(280px,68vw)!important;object-fit:contain}@media (max-width:900px){.brand-logo{height:42px!important;max-width:min(230px,62vw)!important}}</style>
 </head>
 <body>
   <div class="demo-banner">Draft website for Genrex Global Engineering Pty Ltd. Phone, email, and street address are still to be confirmed.</div>
   <header class="site-header">
-    <div class="wrap topbar-inner">
+    <div class="wrap header-inner">
       <a class="brand" href="index.html">
         <img class="brand-logo" src="logos/logo-25-gear-bolt-horizontal.jpg" alt="Genrex Global Engineering" width="143" height="50">
       </a>
-      <div class="topbar-actions">
-        <a class="btn btn-primary" href="contact.html">Request a quote</a>
-      </div>
-    </div>
-    <div class="nav">
-      <div class="wrap nav-inner">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-        <nav class="nav-links" id="site-nav">
-          <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="services.html">Services</a>
-          <a href="contact.html" aria-current="page">Contact</a>
-        </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav-links" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary" href="contact.html">Request a Quote</a>
       </div>
     </div>
   </header>
@@ -39,7 +36,7 @@
       <div class="wrap">
         <p class="eyebrow">Contact</p>
         <h1>Request a quote</h1>
-        <p class="lede">This form is a draft. It does not send email yet. Phone, email, and street address will be added when the client confirms them.</p>
+        <p class="lede">Send the site details and the service required. Phone and business email will be published here once they are confirmed. Until then, this form checks the enquiry on screen and does not send email.</p>
       </div>
     </section>
 
@@ -52,38 +49,47 @@
           <p><strong>ACN</strong><br>705 041 907</p>
           <p><strong>Location</strong><br>New South Wales 2200, Australia</p>
           <p><strong>Phone and email</strong><br>To be confirmed</p>
+          <p><a href="privacy.html">Privacy policy</a></p>
         </aside>
 
-        <form class="form" id="quote-form">
-          <div class="success" id="form-success" role="status">Thanks. This draft form captured the enquiry on screen only. No email was sent.</div>
+        <form class="form" id="quote-form" novalidate>
+          <div class="success" id="form-success" role="status">Thanks. The enquiry passed validation and was captured on screen only. No email was sent, because the business inbox is still to be confirmed.</div>
+          <div class="form-error" id="form-error" role="alert">Please complete the required fields before sending.</div>
           <label>Full name
             <input name="name" required autocomplete="name">
+            <span class="field-error" data-error-for="name">Enter your full name.</span>
           </label>
           <label>Business or site name
             <input name="business" autocomplete="organization">
           </label>
           <label>Phone
             <input name="phone" type="tel" required autocomplete="tel">
+            <span class="field-error" data-error-for="phone">Enter a phone number.</span>
           </label>
           <label>Email
             <input name="email" type="email" required autocomplete="email">
+            <span class="field-error" data-error-for="email">Enter a valid email address.</span>
           </label>
           <label>Service needed
-            <select name="need" required>
+            <select name="need" id="service-needed" required>
               <option value="">Select one</option>
-              <option>Power Generation Solutions</option>
-              <option>Solar Energy Solutions</option>
+              <option>Power Generation</option>
+              <option>Solar Energy</option>
               <option>Facilities Management</option>
-              <option>General Order Supply &amp; Procurement</option>
-              <option>Engineering &amp; Technical Services</option>
+              <option>General Order Supply</option>
+              <option>Engineering Services</option>
               <option>Equipment Hire</option>
             </select>
+            <span class="field-error" data-error-for="need">Select a service.</span>
           </label>
           <label>Site details
             <textarea name="details" placeholder="Site location, equipment, and timing"></textarea>
           </label>
+          <label>Project file (optional)
+            <input name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+          </label>
           <button class="btn btn-primary" type="submit">Send enquiry</button>
-          <p class="form-note">No payment is taken on this draft site.</p>
+          <p class="form-note">No payment is taken on this draft site. See the <a href="privacy.html">privacy policy</a>.</p>
         </form>
       </div>
     </section>
@@ -93,19 +99,34 @@
     <div class="wrap footer-grid">
       <div>
         <h3>Genrex Global Engineering Pty Ltd</h3>
-        <p>Engineering, power generation, renewable energy, and facilities management.</p>
+        <p>Power generation, solar, facilities management, supply, engineering support, and equipment hire.</p>
       </div>
       <div>
-        <h3>Location</h3>
-        <p>New South Wales 2200<br>Australia</p>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="services.html#power">Power Generation</a></li>
+          <li><a href="services.html#solar">Solar Energy</a></li>
+          <li><a href="services.html#facilities">Facilities Management</a></li>
+          <li><a href="services.html#hire">Equipment Hire</a></li>
+        </ul>
       </div>
       <div>
         <h3>Company</h3>
-        <p>ABN 74 705 041 907<br><a href="contact.html">Request a quote</a></p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Business details</h3>
+        <p>ABN 74 705 041 907<br>ACN 705 041 907<br>New South Wales 2200<br>Australia</p>
+        <p><a href="contact.html">Request a quote</a></p>
       </div>
     </div>
-    <div class="wrap legal">Draft site. Contact details will be added when the client confirms them.</div>
+    <div class="wrap legal">Draft site. Phone, email, and street address will be added when the client confirms them.</div>
   </footer>
-  <script src="js/main.js?v=20261228b"></script>
+  <script src="js/main.js?v=20261228c"></script>
 </body>
 </html>

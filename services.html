@@ -4,32 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services | Genrex Global Engineering</title>
+  <meta name="description" content="Power generation, solar, facilities management, order supply, engineering services, and equipment hire from Genrex Global Engineering.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261228b">
-  <style>.brand-logo{height:50px!important;width:auto!important;max-width:min(280px,68vw)!important;object-fit:contain}@media (max-width:900px){.brand-logo{height:42px!important;max-width:min(230px,72vw)!important}}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261228c">
+  <style>.brand-logo{height:50px!important;width:auto!important;max-width:min(280px,68vw)!important;object-fit:contain}@media (max-width:900px){.brand-logo{height:42px!important;max-width:min(230px,62vw)!important}}</style>
 </head>
 <body>
   <div class="demo-banner">Draft website for Genrex Global Engineering Pty Ltd. Phone, email, and street address are still to be confirmed.</div>
   <header class="site-header">
-    <div class="wrap topbar-inner">
+    <div class="wrap header-inner">
       <a class="brand" href="index.html">
         <img class="brand-logo" src="logos/logo-25-gear-bolt-horizontal.jpg" alt="Genrex Global Engineering" width="143" height="50">
       </a>
-      <div class="topbar-actions">
-        <a class="btn btn-primary" href="contact.html">Request a quote</a>
-      </div>
-    </div>
-    <div class="nav">
-      <div class="wrap nav-inner">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-        <nav class="nav-links" id="site-nav">
-          <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="services.html" aria-current="page">Services</a>
-          <a href="contact.html">Contact</a>
-        </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav-links" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary" href="contact.html">Request a Quote</a>
       </div>
     </div>
   </header>
@@ -38,27 +35,30 @@
     <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">Our services</p>
-        <h1>Select a service to see the work under it</h1>
-        <p class="lede">Each section opens the matching details and graphic.</p>
+        <h1>Engineering services for commercial and industrial sites</h1>
+        <p class="lede">Review each service, then request a quote with the site details.</p>
       </div>
     </section>
 
+    <div class="service-jump">
+      <div class="wrap service-tabs" aria-label="Service categories">
+        <a class="service-tab" href="#power">Power Generation</a>
+        <a class="service-tab" href="#solar">Solar Energy</a>
+        <a class="service-tab" href="#facilities">Facilities Management</a>
+        <a class="service-tab" href="#supply">Order Supply</a>
+        <a class="service-tab" href="#engineering">Engineering Services</a>
+        <a class="service-tab" href="#hire">Equipment Hire</a>
+      </div>
+    </div>
+
     <section class="section">
       <div class="wrap">
-        <div class="service-tabs" role="tablist" aria-label="Service categories">
-          <button class="service-tab active" type="button" data-service="power">Power Generation</button>
-          <button class="service-tab" type="button" data-service="solar">Solar Energy</button>
-          <button class="service-tab" type="button" data-service="facilities">Facilities Management</button>
-          <button class="service-tab" type="button" data-service="supply">Order Supply</button>
-          <button class="service-tab" type="button" data-service="engineering">Engineering Services</button>
-          <button class="service-tab" type="button" data-service="hire">Equipment Hire</button>
-        </div>
-
-        <article class="service-panel service-layout active" data-panel="power">
-          <img src="img/genrex-power.jpg" alt="Industrial generator on a delivery truck">
+        <article class="service-block" id="power">
+          <img src="img/hero-cat-generators.jpg" alt="Industrial generator sets in a plant room">
           <div class="service-copy">
             <p class="eyebrow">01</p>
-            <h2>Power Generation Solutions</h2>
+            <h2>Power Generation</h2>
+            <p class="benefit">Keep commercial and industrial sites supplied with installed, serviced, and backup power.</p>
             <ul>
               <li>Power generation systems.</li>
               <li>Generator installation and commissioning.</li>
@@ -69,14 +69,18 @@
               <li>Standby and backup power solutions.</li>
               <li>Power system upgrades and replacement.</li>
             </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="contact.html?service=Power%20Generation">Request a Quote</a>
+            </div>
           </div>
         </article>
 
-        <article class="service-panel service-layout" data-panel="solar">
-          <img src="img/genrex-solar.jpg" alt="Commercial solar panel installation">
+        <article class="service-block" id="solar">
+          <img src="img/service-solar-aerial.png" alt="Commercial rooftop solar installation">
           <div class="service-copy">
             <p class="eyebrow">02</p>
-            <h2>Solar Energy Solutions</h2>
+            <h2>Solar Energy</h2>
+            <p class="benefit">Commercial and industrial solar systems designed, installed, and maintained for site use.</p>
             <ul>
               <li>Commercial solar system installation.</li>
               <li>Industrial solar solutions.</li>
@@ -87,14 +91,18 @@
               <li>Renewable energy solutions.</li>
               <li>Energy efficiency solutions.</li>
             </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="contact.html?service=Solar%20Energy">Request a Quote</a>
+            </div>
           </div>
         </article>
 
-        <article class="service-panel service-layout" data-panel="facilities">
-          <img src="img/genrex-facilities.jpg" alt="Facilities maintenance on electrical and mechanical plant">
+        <article class="service-block" id="facilities">
+          <img src="img/service-facilities-engineer.jpg" alt="Technician inspecting an electrical cabinet">
           <div class="service-copy">
             <p class="eyebrow">03</p>
             <h2>Facilities Management</h2>
+            <p class="benefit">Planned and reactive maintenance that keeps building and plant assets in service.</p>
             <ul>
               <li>Commercial facilities management.</li>
               <li>Industrial facilities maintenance.</li>
@@ -105,14 +113,18 @@
               <li>Planned and reactive maintenance.</li>
               <li>Facility inspections and technical support.</li>
             </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="contact.html?service=Facilities%20Management">Request a Quote</a>
+            </div>
           </div>
         </article>
 
-        <article class="service-panel service-layout" data-panel="supply">
-          <img src="img/genrex-supply.jpg" alt="Generator parts and industrial components">
+        <article class="service-block" id="supply">
+          <img src="img/service-supply-switchgear.jpg" alt="Electrical switchgear and industrial components">
           <div class="service-copy">
             <p class="eyebrow">04</p>
-            <h2>General Order Supply &amp; Procurement</h2>
+            <h2>General Order Supply</h2>
+            <p class="benefit">Equipment, parts, and procurement support for engineering and site work.</p>
             <ul>
               <li>Industrial equipment supply.</li>
               <li>Generator parts and accessories.</li>
@@ -123,14 +135,18 @@
               <li>General procurement services.</li>
               <li>Equipment sourcing and supply.</li>
             </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="contact.html?service=General%20Order%20Supply">Request a Quote</a>
+            </div>
           </div>
         </article>
 
-        <article class="service-panel service-layout" data-panel="engineering">
+        <article class="service-block" id="engineering">
           <img src="img/genrex-engineering.jpg" alt="Engineers inspecting electrical equipment">
           <div class="service-copy">
             <p class="eyebrow">05</p>
-            <h2>Engineering &amp; Technical Services</h2>
+            <h2>Engineering Services</h2>
+            <p class="benefit">Technical support for installation, commissioning, inspection, and troubleshooting.</p>
             <ul>
               <li>Engineering project support.</li>
               <li>Equipment installation.</li>
@@ -140,15 +156,18 @@
               <li>Engineering maintenance support.</li>
               <li>Technical consulting and coordination.</li>
             </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="contact.html?service=Engineering%20Services">Request a Quote</a>
+            </div>
           </div>
         </article>
 
-        <article class="service-panel service-layout" data-panel="hire">
+        <article class="service-block" id="hire">
           <img src="img/gen-towable-industrial.jpg" alt="Towable generator for equipment hire">
           <div class="service-copy">
             <p class="eyebrow">06</p>
             <h2>Equipment Hire</h2>
-            <p class="lede">Genrex Global Engineering also offers equipment hire services for commercial and industrial sites.</p>
+            <p class="benefit">Generator and site equipment hire for short-term and project-based work.</p>
             <ul>
               <li>Equipment hire for site and project work.</li>
               <li>Generator and power equipment hire.</li>
@@ -156,6 +175,9 @@
               <li>Hire support alongside installation and servicing.</li>
               <li>Hire enquiries through the quote form.</li>
             </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="contact.html?service=Equipment%20Hire">Request a Quote</a>
+            </div>
           </div>
         </article>
       </div>
@@ -166,19 +188,34 @@
     <div class="wrap footer-grid">
       <div>
         <h3>Genrex Global Engineering Pty Ltd</h3>
-        <p>Engineering, power generation, renewable energy, and facilities management.</p>
+        <p>Power generation, solar, facilities management, supply, engineering support, and equipment hire.</p>
       </div>
       <div>
-        <h3>Location</h3>
-        <p>New South Wales 2200<br>Australia</p>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="services.html#power">Power Generation</a></li>
+          <li><a href="services.html#solar">Solar Energy</a></li>
+          <li><a href="services.html#facilities">Facilities Management</a></li>
+          <li><a href="services.html#hire">Equipment Hire</a></li>
+        </ul>
       </div>
       <div>
         <h3>Company</h3>
-        <p>ABN 74 705 041 907<br><a href="contact.html">Request a quote</a></p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Business details</h3>
+        <p>ABN 74 705 041 907<br>ACN 705 041 907<br>New South Wales 2200<br>Australia</p>
+        <p><a href="contact.html">Request a quote</a></p>
       </div>
     </div>
-    <div class="wrap legal">Draft site. Contact details will be added when the client confirms them.</div>
+    <div class="wrap legal">Draft site. Phone, email, and street address will be added when the client confirms them.</div>
   </footer>
-  <script src="js/main.js?v=20261228b"></script>
+  <script src="js/main.js?v=20261228c"></script>
 </body>
 </html>
