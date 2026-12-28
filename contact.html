@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a quote | Ironbark Power & Hardware</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="demo-banner">Demo website for client presentation. Brand, prices, and contact details are placeholders.</div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">IP</span>
+        <span>
+          <strong>Ironbark Power</strong>
+          <span>Generators & hardware</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav-links" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="generators.html">Generators</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="services.html">Services</a>
+        <a class="btn btn-primary" href="contact.html" aria-current="page">Request a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Trade desk</p>
+        <h1>Request a quote</h1>
+        <p class="lede">This form is a demo. It does not send email yet. On a live site it would go to the client’s sales inbox.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap contact-grid">
+        <aside class="info-card">
+          <h2>Talk to the trade desk</h2>
+          <p>Use this panel for the client’s real phone, hours, and warehouse address.</p>
+          <p><strong>Phone</strong><br><a href="tel:1300000000">1300 000 000</a></p>
+          <p><strong>Email</strong><br><a href="mailto:sales@ironbarkpower.demo">sales@ironbarkpower.demo</a></p>
+          <p><strong>Warehouse</strong><br>42 Sample Road, Auburn NSW 2144</p>
+          <p><strong>Hours</strong><br>Monday to Friday, 7:30am to 5:00pm</p>
+        </aside>
+
+        <form class="form" id="quote-form">
+          <div class="success" id="form-success" role="status">Thanks. This demo form captured the enquiry on screen only. No email was sent.</div>
+          <label>Full name
+            <input name="name" required autocomplete="name">
+          </label>
+          <label>Business or site name
+            <input name="business" autocomplete="organization">
+          </label>
+          <label>Phone
+            <input name="phone" type="tel" required autocomplete="tel">
+          </label>
+          <label>Email
+            <input name="email" type="email" required autocomplete="email">
+          </label>
+          <label>State
+            <select name="state" required>
+              <option value="">Select state</option>
+              <option>NSW</option>
+              <option>VIC</option>
+              <option>QLD</option>
+              <option>WA</option>
+              <option>SA</option>
+              <option>TAS</option>
+              <option>ACT</option>
+              <option>NT</option>
+            </select>
+          </label>
+          <label>What do you need?
+            <select name="need" required>
+              <option value="">Select one</option>
+              <option>Generator purchase</option>
+              <option>Generator hire</option>
+              <option>Standby installation</option>
+              <option>Service or repair</option>
+              <option>Hardware order</option>
+            </select>
+          </label>
+          <label>Site details
+            <textarea name="details" placeholder="kVA, fuel type, single or three phase, suburb, and timing"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Send demo enquiry</button>
+          <p class="form-note">No payment is taken on this demo site.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h3>Ironbark Power & Hardware</h3>
+        <p>Demo supplier site for generators, hire sets, and trade hardware.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>42 Sample Road<br>Auburn NSW 2144</p>
+      </div>
+      <div>
+        <h3>Trade desk</h3>
+        <p><a href="tel:1300000000">1300 000 000</a><br><a href="mailto:sales@ironbarkpower.demo">sales@ironbarkpower.demo</a></p>
+      </div>
+    </div>
+    <div class="wrap legal">Demo only. Form submissions are not stored or emailed.</div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
