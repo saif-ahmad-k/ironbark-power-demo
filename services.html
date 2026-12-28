@@ -3,94 +3,160 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | Ironbark Power & Hardware</title>
+  <title>Services | Genrex Global Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <div class="demo-banner">Demo website for client presentation. Brand, prices, and contact details are placeholders.</div>
+  <div class="demo-banner">Draft website for Genrex Global Engineering Pty Ltd. Phone, email, and street address are still to be confirmed.</div>
   <header class="site-header">
-    <div class="wrap nav">
+    <div class="wrap topbar-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark">IP</span>
-        <span>
-          <strong>Ironbark Power</strong>
-          <span>Generators & hardware</span>
-        </span>
+        <img class="brand-logo" src="logos/logo-25-gear-bolt-horizontal.jpg" alt="Genrex Global Engineering">
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="nav-links" id="site-nav">
-        <a href="index.html">Home</a>
-        <a href="generators.html">Generators</a>
-        <a href="hardware.html">Hardware</a>
-        <a href="services.html" aria-current="page">Services</a>
+      <div class="topbar-actions">
         <a class="btn btn-primary" href="contact.html">Request a quote</a>
-      </nav>
+      </div>
+    </div>
+    <div class="nav">
+      <div class="wrap nav-inner">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav-links" id="site-nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html" aria-current="page">Services</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="page-hero">
       <div class="wrap">
-        <p class="eyebrow">After the sale</p>
-        <h1>Install, hire, and keep it running</h1>
-        <p class="lede">Australian generator buyers usually need more than a crate on a pallet. This page shows the service offer a client can put in front of facilities managers and trade customers.</p>
+        <p class="eyebrow">Our services</p>
+        <h1>Select a service to see the work under it</h1>
+        <p class="lede">Each section opens the matching details and graphic.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap grid-2">
-        <article class="card">
-          <div class="card-body">
-            <h3>Load assessment</h3>
-            <p>We review running load, start-up surge, fuel type, and whether the site needs single or three phase before a set is quoted.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-body">
-            <h3>Standby installation</h3>
-            <p>Pad, changeover, exhaust, and commissioning for home, farm, and light commercial backup systems.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-body">
-            <h3>Generator hire</h3>
-            <p>Short-term hire for storms, shutdowns, events, and sites waiting on a permanent install.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-body">
-            <h3>Scheduled servicing</h3>
-            <p>Oil, filters, load bank checks, and battery care so a standby set actually starts when the grid drops.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-body">
-            <h3>Breakdown support</h3>
-            <p>Fault finding for no-start, overload, and transfer issues, with a hire set if the site cannot wait.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-body">
-            <h3>Trade hardware supply</h3>
-            <p>Leads, boards, PPE, and tools supplied with the generator so the crew can connect and work the same day.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section band">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Coverage</p>
-            <h2>Metro first, regional by arrangement</h2>
-            <p>Demo copy only. Replace with the client’s real delivery zones, hire radius, and call-out hours.</p>
-          </div>
-          <a class="btn btn-primary" href="contact.html">Book a site visit</a>
+        <div class="service-tabs" role="tablist" aria-label="Service categories">
+          <button class="service-tab active" type="button" data-service="power">Power Generation</button>
+          <button class="service-tab" type="button" data-service="solar">Solar Energy</button>
+          <button class="service-tab" type="button" data-service="facilities">Facilities Management</button>
+          <button class="service-tab" type="button" data-service="supply">Order Supply</button>
+          <button class="service-tab" type="button" data-service="engineering">Engineering Services</button>
+          <button class="service-tab" type="button" data-service="hire">Equipment Hire</button>
         </div>
+
+        <article class="service-panel service-layout active" data-panel="power">
+          <img src="img/genrex-power.jpg" alt="Industrial generator on a delivery truck">
+          <div class="service-copy">
+            <p class="eyebrow">01</p>
+            <h2>Power Generation Solutions</h2>
+            <ul>
+              <li>Power generation systems.</li>
+              <li>Generator installation and commissioning.</li>
+              <li>Diesel generator supply and installation.</li>
+              <li>Generator servicing and maintenance.</li>
+              <li>Preventive and corrective maintenance.</li>
+              <li>Generator testing and troubleshooting.</li>
+              <li>Standby and backup power solutions.</li>
+              <li>Power system upgrades and replacement.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-panel service-layout" data-panel="solar">
+          <img src="img/genrex-solar.jpg" alt="Commercial solar panel installation">
+          <div class="service-copy">
+            <p class="eyebrow">02</p>
+            <h2>Solar Energy Solutions</h2>
+            <ul>
+              <li>Commercial solar system installation.</li>
+              <li>Industrial solar solutions.</li>
+              <li>Solar system design and integration.</li>
+              <li>Solar panel supply and installation.</li>
+              <li>Solar inverter installation and replacement.</li>
+              <li>Solar system inspection and maintenance.</li>
+              <li>Renewable energy solutions.</li>
+              <li>Energy efficiency solutions.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-panel service-layout" data-panel="facilities">
+          <img src="img/genrex-facilities.jpg" alt="Facilities maintenance on electrical and mechanical plant">
+          <div class="service-copy">
+            <p class="eyebrow">03</p>
+            <h2>Facilities Management</h2>
+            <ul>
+              <li>Commercial facilities management.</li>
+              <li>Industrial facilities maintenance.</li>
+              <li>Building maintenance services.</li>
+              <li>Electrical and mechanical maintenance.</li>
+              <li>Preventive maintenance programs.</li>
+              <li>Asset and equipment management.</li>
+              <li>Planned and reactive maintenance.</li>
+              <li>Facility inspections and technical support.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-panel service-layout" data-panel="supply">
+          <img src="img/genrex-supply.jpg" alt="Generator parts and industrial components">
+          <div class="service-copy">
+            <p class="eyebrow">04</p>
+            <h2>General Order Supply &amp; Procurement</h2>
+            <ul>
+              <li>Industrial equipment supply.</li>
+              <li>Generator parts and accessories.</li>
+              <li>Electrical and mechanical components.</li>
+              <li>Engineering tools and equipment.</li>
+              <li>Solar products and accessories.</li>
+              <li>Industrial consumables.</li>
+              <li>General procurement services.</li>
+              <li>Equipment sourcing and supply.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-panel service-layout" data-panel="engineering">
+          <img src="img/genrex-engineering.jpg" alt="Engineers inspecting electrical equipment">
+          <div class="service-copy">
+            <p class="eyebrow">05</p>
+            <h2>Engineering &amp; Technical Services</h2>
+            <ul>
+              <li>Engineering project support.</li>
+              <li>Equipment installation.</li>
+              <li>Technical inspections.</li>
+              <li>System commissioning.</li>
+              <li>Equipment troubleshooting.</li>
+              <li>Engineering maintenance support.</li>
+              <li>Technical consulting and coordination.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-panel service-layout" data-panel="hire">
+          <img src="img/gen-towable-industrial.jpg" alt="Towable generator for equipment hire">
+          <div class="service-copy">
+            <p class="eyebrow">06</p>
+            <h2>Equipment Hire</h2>
+            <p class="lede">Genrex Global Engineering also offers equipment hire services for commercial and industrial sites.</p>
+            <ul>
+              <li>Equipment hire for site and project work.</li>
+              <li>Generator and power equipment hire.</li>
+              <li>Short-term and project-based hire.</li>
+              <li>Hire support alongside installation and servicing.</li>
+              <li>Hire enquiries through the quote form.</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -98,19 +164,19 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <h3>Ironbark Power & Hardware</h3>
-        <p>Demo supplier site for generators, hire sets, and trade hardware.</p>
+        <h3>Genrex Global Engineering Pty Ltd</h3>
+        <p>Engineering, power generation, renewable energy, and facilities management.</p>
       </div>
       <div>
-        <h3>Visit</h3>
-        <p>42 Sample Road<br>Auburn NSW 2144</p>
+        <h3>Location</h3>
+        <p>New South Wales 2200<br>Australia</p>
       </div>
       <div>
-        <h3>Trade desk</h3>
-        <p><a href="tel:1300000000">1300 000 000</a><br><a href="mailto:sales@ironbarkpower.demo">sales@ironbarkpower.demo</a></p>
+        <h3>Company</h3>
+        <p>ABN 74 705 041 907<br><a href="contact.html">Request a quote</a></p>
       </div>
     </div>
-    <div class="wrap legal">Demo only. Not a live service booking system.</div>
+    <div class="wrap legal">Draft site. Contact details will be added when the client confirms them.</div>
   </footer>
   <script src="js/main.js"></script>
 </body>
