@@ -53,8 +53,9 @@ button, input, select, textarea { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 78px;
+  min-height: 72px;
   gap: 20px;
+  padding: 10px 0;
 }
 .brand {
   display: flex;
@@ -63,9 +64,9 @@ button, input, select, textarea { font: inherit; }
   text-decoration: none;
 }
 .brand-logo {
-  height: 68px;
+  height: 50px;
   width: auto;
-  max-width: min(340px, 72vw);
+  max-width: min(280px, 68vw);
   object-fit: contain;
 }
 .topbar-actions {
@@ -391,7 +392,7 @@ h3 { font-size: 22px; }
     grid-template-columns: 1fr;
   }
   .topbar-inner { flex-wrap: wrap; padding: 12px 0; }
-  .brand-logo { height: 56px; }
+  .brand-logo { height: 42px; max-width: min(230px, 72vw); }
   .topbar-actions { width: 100%; }
   .topbar-actions .btn { width: 100%; }
   .nav-toggle { display: inline-flex; }
