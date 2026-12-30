@@ -1,0 +1,14 @@
+---
+description: Commit and push automatically after requested site changes are done
+alwaysApply: true
+---
+
+# Auto commit and push
+
+When the user asks for website or project changes and those changes are finished, commit the relevant files and push the current branch.
+
+- Commit only the files that belong to the requested work.
+- Do not commit unrelated leftovers such as `upload-ready/`, zip files, inject scripts, or client-pack drafts unless the user asked for those.
+- Write a short commit message that explains why the change was made.
+- Push after the commit succeeds.
+- If commit or push fails because authentication is missing, stop and tell the user which command failed.
