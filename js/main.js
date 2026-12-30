@@ -39,6 +39,7 @@ const success = document.querySelector("#form-success");
 const formError = document.querySelector("#form-error");
 const serviceSelect = document.querySelector("#service-needed");
 const submitBtn = form && form.querySelector('button[type="submit"]');
+const submitLabel = submitBtn ? submitBtn.textContent : "Send request";
 
 if (serviceSelect) {
   const requested = new URLSearchParams(location.search).get("service");
@@ -80,6 +81,13 @@ if (form && success && formError) {
       return;
     }
 
+    if (form.elements.company_website && form.elements.company_website.value.trim()) {
+      success.textContent = "Thanks. Your quote request has been sent to inquiry@genrexglobal.com. We will reply using the details you provided.";
+      success.classList.add("show");
+      form.reset();
+      return;
+    }
+
     const payload = new FormData();
     payload.append("name", name);
     payload.append("business", form.elements.business.value.trim());
@@ -92,6 +100,7 @@ if (form && success && formError) {
     payload.append("_subject", "Quote request: " + need);
     payload.append("_template", "table");
     payload.append("_captcha", "false");
+    payload.append("_honey", "");
     payload.append("_replyto", email);
     payload.append(
       "_autoresponse",
@@ -107,11 +116,15 @@ if (form && success && formError) {
     }
 
     try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
       const response = await fetch("https://formsubmit.co/ajax/" + mailbox, {
         method: "POST",
         headers: { Accept: "application/json" },
         body: payload,
+        signal: controller.signal,
       });
+      clearTimeout(timer);
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.success === "false" || result.success === false) {
         throw new Error(result.message || "The enquiry could not be sent.");
@@ -127,7 +140,7 @@ if (form && success && formError) {
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Send request";
+        submitBtn.textContent = submitLabel;
       }
     }
   });
