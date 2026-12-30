@@ -512,6 +512,7 @@ h3 { font-size: 22px; }
 }
 .request-section { background: var(--white); }
 .form-note { color: var(--muted); font-size: 14px; margin: 0; }
+.cf-turnstile { margin: 4px 0 8px; }
 .field-error {
   color: #9b2c2c;
   font-size: 13px;
