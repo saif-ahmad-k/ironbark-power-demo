@@ -38,6 +38,7 @@ const form = document.querySelector("#quote-form");
 const success = document.querySelector("#form-success");
 const formError = document.querySelector("#form-error");
 const serviceSelect = document.querySelector("#service-needed");
+const submitBtn = form && form.querySelector('button[type="submit"]');
 
 if (serviceSelect) {
   const requested = new URLSearchParams(location.search).get("service");
@@ -53,7 +54,7 @@ function setFieldError(name, show) {
 }
 
 if (form && success && formError) {
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     success.classList.remove("show");
     formError.classList.remove("show");
@@ -64,7 +65,7 @@ if (form && success && formError) {
     const need = form.elements.need.value;
     const privacy = form.elements.privacy && form.elements.privacy.checked;
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const mailbox = (form.dataset.mailbox || "").trim();
+    const mailbox = (form.dataset.mailbox || "inquiry@genrexglobal.com").trim();
 
     setFieldError("name", !name);
     setFieldError("phone", !phone);
@@ -73,30 +74,61 @@ if (form && success && formError) {
     setFieldError("privacy", !privacy);
 
     if (!name || !phone || !emailOk || !need || !privacy) {
+      formError.textContent = "Please complete the required fields before sending.";
       formError.classList.add("show");
       formError.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
-    if (mailbox) {
-      const subject = encodeURIComponent("Quote request: " + need);
-      const body = encodeURIComponent(
-        [
-          "Name: " + name,
-          "Business: " + form.elements.business.value.trim(),
-          "Phone: " + phone,
-          "Email: " + email,
-          "Service: " + need,
-          "Location: " + form.elements.location.value.trim(),
-          "Timing: " + form.elements.timing.value,
-          "Details: " + form.elements.details.value.trim(),
-        ].join("\n")
-      );
-      window.location.href = "mailto:" + mailbox + "?subject=" + subject + "&body=" + body;
+    const payload = new FormData();
+    payload.append("name", name);
+    payload.append("business", form.elements.business.value.trim());
+    payload.append("phone", phone);
+    payload.append("email", email);
+    payload.append("service", need);
+    payload.append("location", form.elements.location.value.trim());
+    payload.append("timing", form.elements.timing.value);
+    payload.append("details", form.elements.details.value.trim());
+    payload.append("_subject", "Quote request: " + need);
+    payload.append("_template", "table");
+    payload.append("_captcha", "false");
+    payload.append("_replyto", email);
+    payload.append(
+      "_autoresponse",
+      "Thanks for contacting Genrex Global Engineering. We have received your quote request and will reply using the details you sent."
+    );
+    if (form.elements.attachment && form.elements.attachment.files[0]) {
+      payload.append("attachment", form.elements.attachment.files[0]);
     }
 
-    success.classList.add("show");
-    form.reset();
-    success.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/" + mailbox, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: payload,
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === "false" || result.success === false) {
+        throw new Error(result.message || "The enquiry could not be sent.");
+      }
+      success.textContent = "Thanks. Your quote request has been sent to inquiry@genrexglobal.com. We will reply using the details you provided.";
+      success.classList.add("show");
+      form.reset();
+      success.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (error) {
+      formError.textContent = "The form could not send just now. Please call 0413 147 647, WhatsApp the same number, or email inquiry@genrexglobal.com.";
+      formError.classList.add("show");
+      formError.scrollIntoView({ behavior: "smooth", block: "center" });
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send request";
+      }
+    }
   });
 }
