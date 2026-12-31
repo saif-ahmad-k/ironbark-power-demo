@@ -40,6 +40,12 @@ const formError = document.querySelector("#form-error");
 const serviceSelect = document.querySelector("#service-needed");
 const submitBtn = form && form.querySelector('button[type="submit"]');
 const submitLabel = submitBtn ? submitBtn.textContent : "Send request";
+let sending = false;
+
+function phoneOk(phone) {
+  const digits = phone.replace(/\D/g, "");
+  return digits.length >= 8 && digits.length <= 15;
+}
 
 if (serviceSelect) {
   const requested = new URLSearchParams(location.search).get("service");
@@ -57,6 +63,7 @@ function setFieldError(name, show) {
 if (form && success && formError) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
     success.classList.remove("show");
     formError.classList.remove("show");
 
@@ -66,30 +73,24 @@ if (form && success && formError) {
     const need = form.elements.need.value;
     const privacy = form.elements.privacy && form.elements.privacy.checked;
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const validPhone = phoneOk(phone);
     const turnstile = form.querySelector('[name="cf-turnstile-response"]');
     const turnstileToken = turnstile && turnstile.value;
 
     setFieldError("name", !name);
-    setFieldError("phone", !phone);
+    setFieldError("phone", !validPhone);
     setFieldError("email", !emailOk);
     setFieldError("need", !need);
     setFieldError("privacy", !privacy);
 
-    if (!name || !phone || !emailOk || !need || !privacy) {
+    if (!name || !validPhone || !emailOk || !need || !privacy) {
       formError.textContent = "Please complete the required fields before sending.";
       formError.classList.add("show");
       formError.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
-    if (form.elements.company_website && form.elements.company_website.value.trim()) {
-      success.textContent = "Thanks. Your quote request has been sent to inquiry@genrexglobal.com. We will reply using the details you provided.";
-      success.classList.add("show");
-      form.reset();
-      return;
-    }
-
-    if (!turnstileToken) {
+    if (!turnstileToken && !(form.elements.company_website && form.elements.company_website.value.trim())) {
       formError.textContent = "Please complete the spam check before sending.";
       formError.classList.add("show");
       formError.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -98,6 +99,7 @@ if (form && success && formError) {
 
     const payload = new FormData(form);
 
+    sending = true;
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
@@ -129,6 +131,7 @@ if (form && success && formError) {
       formError.classList.add("show");
       formError.scrollIntoView({ behavior: "smooth", block: "center" });
     } finally {
+      sending = false;
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = submitLabel;

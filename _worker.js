@@ -92,8 +92,10 @@ async function handleEnquiry(request, env) {
   const details = String(form.get("details") || "").trim().slice(0, 4000);
   const privacy = form.get("privacy");
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const phoneDigits = phone.replace(/\D/g, "");
+  const phoneOk = phoneDigits.length >= 8 && phoneDigits.length <= 15;
 
-  if (!name || !phone || !emailOk || !service || !privacy) {
+  if (!name || !phoneOk || !emailOk || !service || !privacy) {
     return json({ success: false, message: "Please complete the required fields before sending." }, 400);
   }
 
